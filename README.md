@@ -1,112 +1,54 @@
-# BMI Calculator
+Student: Assylzhan ABD
+Group: SE 2512
+Assignment 1 — WEB Technologies 2 (Back End)
 
-**Assylzhan ABD** · **SE 2512**  
-WEB Technologies 2 (Back End) · Assignment 1
+Objective
 
-The goal was to practice GET and POST requests in Express. The calculator accepts weight in kilograms and height in meters. It returns the BMI and its category on the same page.
+The goal of this assignment is to learn how to use Node.js and Express, handle GET and POST requests, and calculate BMI.
 
-## Run locally
+Step 1. Project Setup
 
-Open the project folder in a terminal with Node.js and npm installed.
+I created a new Node.js project using npm init -y and installed Express using npm install express.
 
-```sh
-npm ci
-npm start
-```
+Step 2. Server Setup
 
-Open [localhost:3000](http://localhost:3000). Try **70 kg** and **1.75 m**. The result should be **22.86** (Normal weight). Press Ctrl+C in the terminal to stop the server.
+I created an Express server that runs on port 3000.
 
-## Assignment report
+Step 3. HTML Form
 
-### 1. Set up the project
+I created a simple form where users enter their weight in kilograms and height in meters.
 
-`npm init -y` created the project and `npm install express` added its only direct dependency.
+Step 4. BMI Calculation
 
-<details>
-<summary>Package settings and installation output</summary>
+The server receives the data using a POST request and calculates BMI using the following formula:
 
-![Express installation and package settings](screenshots/setup.png)
+BMI = weight / (height * height)
 
-</details>
+Step 5. BMI Categories
 
-### 2. Start Express
+The application displays four categories:
 
-[server.js](server.js) listens on port 3000. The middleware reads form data into `req.body` and serves the CSS from the public folder.
+- Underweight — below 18.5
+- Normal weight — from 18.5 to below 25
+- Overweight — from 25 to below 30
+- Obese — 30 and above
 
-<details>
-<summary>Server code and startup output</summary>
+Step 6. Validation
 
-![Express setup and startup output](screenshots/server.png)
+The server checks that both values are positive numbers. If the input is incorrect, an error message appears.
 
-</details>
+Step 7. Styling
 
-### 3. Display the form
+I used CSS to create a simple interface and added different colors for each BMI category.
 
-`GET /` returns the form from [page.js](page.js). The labels show the units, and the field names tell the server which value is the weight and which is the height.
+How to Run
 
-<img src="screenshots/form.png" width="360" alt="BMI form with weight in kilograms and height in meters">
+1. Open the project folder.
+2. Run npm install.
+3. Run node server.js.
+4. Open http://localhost:3000 in your browser.
 
-<details>
-<summary>GET route and HTML form</summary>
+Conclusion
 
-![GET handler and input fields](screenshots/get.png)
-
-</details>
-
-### 4. Calculate BMI
-
-`POST /calculate-bmi` reads the two form fields. `Number()` turns the text into numbers. Both must be finite and greater than zero. For 70 kg and 1.75 m, the calculation is `70 / (1.75 * 1.75)`. The server picks the category before rounding the result to 22.86 for display.
-
-<details>
-<summary>POST route and calculation</summary>
-
-![Server checks and BMI formula](screenshots/post.png)
-
-</details>
-
-### 5. Style the result
-
-The `if` and `else if` checks run in order. The first matching branch sets the category and color. For example, 22.86 is above 18.5 and below 25, so the result is Normal weight. [style.css](public/style.css) shows it in green.
-
-<details>
-<summary>Category limits and CSS colors</summary>
-
-![Category checks and matching CSS](screenshots/colors.png)
-
-</details>
-
-### 6. Check each category
-
-The form keeps the last two entries. For the last three tests, only the weight changes.
-
-| Underweight · 50 kg, 1.80 m | Normal weight · 70 kg, 1.75 m |
-| --- | --- |
-| ![BMI 15.43](screenshots/underweight.png) | ![BMI 22.86](screenshots/normal.png) |
-
-| Overweight · 85 kg, 1.75 m | Obese · 100 kg, 1.75 m |
-| --- | --- |
-| ![BMI 27.76](screenshots/overweight.png) | ![BMI 32.65](screenshots/obese.png) |
-
-### 7. Check invalid input
-
-The browser blocked a weight of −50 kg. Sending the same values directly to Express returned `400 Bad Request`.
-
-| Browser warning | Server response |
-| --- | --- |
-| ![Browser blocks a negative weight](screenshots/browser.png) | ![Server asks for positive numbers](screenshots/validation.png) |
-
-<details>
-<summary>Direct request and HTTP response</summary>
-
-```sh
-curl -i -d "weight=-50&height=1.8" http://localhost:3000/calculate-bmi
-```
-
-![Input checks and HTTP 400 response](screenshots/request.png)
-
-</details>
-
-## Reflection
-
-Testing the same input through the form and through curl showed why the server needs its own checks. The form catches mistakes early, while the server checks every request before doing the calculation.
+During this assignment, I learned how to create a basic Express server, work with HTML forms, handle HTTP requests and validate user input.
 
